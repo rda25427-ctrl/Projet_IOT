@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard IoT - DHT22</title>
-    
-    <!-- Firebase SDK v8 (compat) -->
+    <title>Dashboard IoT - Maison Sécurité</title>
+
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
     
@@ -109,7 +108,7 @@
         }
         
         .card-value {
-            font-size: 2.5em;
+            font-size: 2.0em;
             font-weight: bold;
             color: #00e677;
         }
@@ -167,7 +166,7 @@
         <div class="cards-grid">
             <div class="card">
                 <div class="card-icon">🏠</div>
-                <div class="card-label">Portes et fenêtre</div>
+                <div class="card-label">Portes et Fenêtres</div>
                 <div class="card-value">
                     <span id="portes">--</span>
                 </div>
@@ -314,9 +313,10 @@
             p = 6 - (data.maison?.porte_1 + data.maison?.porte_2 + data.maison?.fenetre_1 + data.maison?.fenetre_2 + data.maison?.fenetre_3 + data.maison?.fenetre_4);
             m = (data.maison?.motion_1 + data.maison?.motion_2);
             document.getElementById('deviceId').textContent = data.device_id || '-';
-            document.getElementById('portes').textContent = p + ' \n ' + 'Portes et fenêtre ouverts';
+            document.getElementById('portes').textContent = p + ' \n ' + 'Portes/Fenêtre ouverts';
             document.getElementById('portes').style.whiteSpace = 'pre-line';
-            document.getElementById('motion').textContent = m + ' Mouvement detecté';
+            document.getElementById('motion').textContent = m + ' \n ' + 'Mouvement detecté';
+            document.getElementById('motion').style.whiteSpace = 'pre-line';
             if (data.maison.jour == 0) {
                 document.getElementById('jour').textContent ='Jour';
             }
@@ -327,7 +327,8 @@
                 document.getElementById('status').textContent ='Sécurisé';
             }
             else{
-                document.getElementById('status').textContent ='Non sécurisé';
+                document.getElementById('status').textContent ='Non' + ' \n ' + 'Sécurisé';
+                document.getElementById('status').style.whiteSpace = 'pre-line';
                 document.getElementById('status').style.color = "#ef4444";
             }
             
